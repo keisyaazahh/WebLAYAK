@@ -1,0 +1,13 @@
+name: WebLayak
+title: WebLayak
+username: skzptk
+account: skzptk
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18616993
+appGuid:
+bundleId: 12926120
+url: https://skzptk.shinyapps.io/WebLayak/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
