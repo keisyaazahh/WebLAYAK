@@ -429,12 +429,21 @@ ui <- page_sidebar(
                                  uiOutput("b_interp")),
                 
                 # DATA
+                # DATA
                 nav_panel_hidden("data",
                                  banner("DATA", "Dataset bersih yang dianalisis",
                                         "Data utama 32 provinsi (2021 — 2025) dan data khusus 6 provinsi Papua, beserta kamus variabel."),
                                  navset_card_tab(
-                                   nav_panel("32 provinsi", DTOutput("t1"), downloadButton("d1", "Unduh CSV")),
-                                   nav_panel("6 provinsi Papua", DTOutput("t2"), downloadButton("d2", "Unduh CSV")),
+                                   nav_panel("32 provinsi",
+                                             div(class = "d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2",
+                                                 span(class = "catatan", "Dataset utama: 32 provinsi × 5 tahun (160 baris observasi)."),
+                                                 downloadButton("d1", "Unduh CSV (32 Provinsi)", class = "btn-primary btn-sm")),
+                                             DTOutput("t1")),
+                                   nav_panel("6 provinsi Papua",
+                                             div(class = "d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2",
+                                                 span(class = "catatan", "Dataset khusus wilayah Papua: pra dan pasca pemekaran (18 baris observasi)."),
+                                                 downloadButton("d2", "Unduh CSV (Papua)", class = "btn-primary btn-sm")),
+                                             DTOutput("t2")),
                                    nav_panel("Kamus variabel", tableOutput("kamus")))),
                 
                 # EKSPLORASI
